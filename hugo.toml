@@ -1,39 +1,28 @@
 # ===========================================================================
 #  LokiXBlog · Hugo 站点配置
-#  说明：这是"首页 + 3 篇文章"这一步要用的完整配置。
-#        带 TODO 的两行需要你换成自己的信息，其余可先用默认值。
 # ===========================================================================
 
-# 线上地址（GitHub Pages）。本地 `hugo server` 会自动用 localhost 覆盖它，不用改来改去。
 baseURL = 'https://lokiggo.github.io/'
 
-# 中文站点必备：影响语言、日期格式、拼音链接等
-# 注意：Hugo v0.158 之后 languageCode 已废弃，统一用 locale，否则构建会打 WARN
+# 中文
 locale = 'zh-cn'
 defaultContentLanguage = 'zh'
 hasCJKLanguage = true
 
-# TODO ②：浏览器标签页和页面顶部显示的站点名
 title = 'LokiX 的博客'
 
 theme = 'PaperMod'
 
 enableRobotsTXT = true
 enableEmoji = true
-
-# 首页文章列表只从 content/posts/ 里取。
-# PaperMod 的 list.html 用 site.Params.mainSections 过滤，不写这一行首页可能一篇都列不出来。
 mainSections = ["posts"]
 
-# 每页显示几篇（归档、标签页也会用到）
 [pagination]
   pagerSize = 5
 
-# 搜索功能的前提：home 必须输出 JSON（index.json）
 [outputs]
   home = ["HTML", "RSS", "JSON"]
 
-# --------------------------- 菜单（六大项，已按 weight 排好） ---------------------------
 [menu]
   [[menu.main]]
     name = "首页"
@@ -81,8 +70,6 @@ mainSections = ["posts"]
   ShowToc = true                 # 文章右侧目录
   TocOpen = false
 
-  # ★ 首页个人简介：评分点「首页有个人简介（来自 [params.homeInfoParams]）」就在这里
-  #    Title 和 Content 支持 Markdown，Content 里可以写列表、加粗、链接。
   [params.homeInfoParams]
     Title = "这里是 LokiX 👋"
     Content = """
@@ -93,14 +80,15 @@ mainSections = ["posts"]
 - 🔍 找文章可以点顶部「标签」「分类」「归档」，或者直接用「搜索」
 """
 
-  # 首页简介下方的社交图标（可选，想加就把下面三行前面的 # 去掉并填上自己的链接）
-  # [[params.socialIcons]]
-  #   name = "github"
-  #   url = "https://github.com/你的用户名"
+  # 首页简介下方的社交图标
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/LoKiGGo"
+  [[params.socialIcons]]
+    name = "bilibili"
+    url = "https://space.bilibili.com/202656612"
 
 # --------------------------- Markdown 渲染 ---------------------------
-# passthrough：让 $...$、$$...$$ 原样输出给前端的 MathJax 处理，
-# 不被 Markdown 当成斜体/下划线解析掉。用单引号是字面字符串，反斜杠不用转义。
 [markup.goldmark.extensions.passthrough]
   enable = true
   [markup.goldmark.extensions.passthrough.delimiters]

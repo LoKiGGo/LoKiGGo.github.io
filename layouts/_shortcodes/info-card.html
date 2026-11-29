@@ -1,0 +1,30 @@
+{{- /*
+  关于页信息卡
+  ---------------------------------------------------------------------------
+  用法：
+    {{< info-card >}}
+    姓名|LokiX
+    学校|长安大学
+    {{< /info-card >}}
+
+  每行「键|值」，渲染成一列淡色标签 + 一列加粗值，圆角卡片。
+  用 div/span 而不是 dl/dt/dd，是因为 PaperMod 的 .md-content dl 规则
+  会把 dl 设成 flex、dt 设成 25% 宽，压不住。
+*/ -}}
+
+{{- $raw := trim .Inner "\n\r" -}}
+
+<div class="info-card">
+  {{- range split $raw "\n" }}
+    {{- $line := trim . " \t\r" }}
+    {{- if $line }}
+      {{- $kv := split $line "|" }}
+      {{- if ge (len $kv) 2 }}
+  <div class="info-row">
+    <span class="info-k">{{ trim (index $kv 0) " " | safeHTML }}</span>
+    <span class="info-v">{{ trim (index $kv 1) " " | safeHTML }}</span>
+  </div>
+      {{- end }}
+    {{- end }}
+  {{- end }}
+</div>

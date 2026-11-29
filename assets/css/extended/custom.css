@@ -69,3 +69,143 @@ body.list,
 .md-content table td {
   background: var(--entry);
 }
+
+/* --------------------------------------------------------------------------
+   4. 关于页信息卡（info-card 短代码）
+   原来的「项目/内容」两列表格表头多余、每格都有竖线，看着像 Excel。
+   这里换成一列淡色标签 + 一列加粗值：去掉表头和竖线，只留行分隔，
+   外加圆角和阴影，像一张名片。
+   -------------------------------------------------------------------------- */
+.info-card {
+  margin: 1.75rem 0;
+  padding: 0.25rem 1.4rem;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="dark"] .info-card {
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+}
+
+.info-row {
+  display: grid;
+  grid-template-columns: 6.5em 1fr;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.info-row:last-child {
+  border-bottom: 0;
+}
+
+.info-k {
+  color: var(--secondary);
+  font-size: 0.92em;
+  letter-spacing: 0.12em;
+}
+
+.info-v {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+@media screen and (max-width: 480px) {
+  .info-row {
+    grid-template-columns: 5em 1fr;
+    gap: 0.6rem;
+  }
+
+  .info-card {
+    padding: 0.25rem 1rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. 全站统一的卡片观感
+   关于页的名片只是开头，首页简介、文章列表、正文表格、目录、搜索框、
+   标签胶囊都套同一套圆角 + 描边 + 阴影，避免"一页卡片、一页裸元素"。
+   -------------------------------------------------------------------------- */
+
+/* 5.1 首页个人简介 —— 按你的要求不加卡片，直接文字压在背景图上
+   （背景本身有一层 0.84 的白色遮罩，文字仍然是清楚的） */
+
+/* 5.2 文章列表条目 —— 默认就有卡，补一层阴影，悬停时浮起来 */
+.post-entry {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.post-entry:hover,
+.post-entry:focus-within {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+}
+
+/* 5.3 正文表格 —— 整张表当成一张卡片，表头加底色，去掉格与格之间的竖线
+   注意 display：PaperMod 的 reset 里有 table{display:block}（为了横向滚动），
+   那样外框是 100% 宽，但里面的单元格会按内容收缩，右边留白、边框悬空。
+   这里显式改回 table，宽度才真正吃满。 */
+.md-content.post-content table {
+  display: table;
+  width: 100%;
+  margin: 1.5rem 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+.md-content.post-content table th,
+.md-content.post-content table td {
+  min-width: 0;
+  background: var(--entry);
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  padding: 0.62rem 0.95rem;
+}
+
+.md-content.post-content table th {
+  background: var(--code-bg);
+  font-weight: 600;
+}
+
+.md-content.post-content table tr:last-child td {
+  border-bottom: 0;
+}
+
+.md-content.post-content table tbody tr:hover td {
+  background: var(--code-bg);
+}
+
+/* 5.4 文章目录 */
+details.toc {
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+/* 5.5 搜索框 */
+.searchbox input {
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+/* 5.6 标签 / 分类的胶囊 */
+.terms-tags a {
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.terms-tags a:hover {
+  transform: translateY(-1px);
+}
+
+/* 5.7 深色主题下阴影要更实一点，否则看不出来 */
+[data-theme="dark"] .post-entry,
+[data-theme="dark"] details.toc,
+[data-theme="dark"] .md-content.post-content table {
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+}
