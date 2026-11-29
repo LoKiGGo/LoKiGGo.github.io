@@ -24,7 +24,7 @@ searchHidden: true
 
 ## 我在学什么
 
-主修方向是电气工程及其自动化，课程之外花了不少时间在 Linux 上。这一年折腾过的东西大致是这些：
+主修方向是电气工程及其自动化，除此之外还选修了 **Linux 基础及应用** ，以下是我从选修中大致学到的东西：
 
 - **Linux 命令行**：文件与目录管理、权限、进程、软件包管理
 - **Shell 脚本**：变量与流程控制、`grep`/`sed`/`awk` 三件套、写一些小工具
@@ -37,9 +37,8 @@ searchHidden: true
 
 首页的背景图是轮换的，每 9 秒换一张，实现方式写在 `assets/css/extended/custom.css` 和 `layouts/_partials/extend_footer.html` 里——用 Hugo 的图片处理先把原图裁成 1600×900 的 webp，再由一小段脚本定时替换 CSS 变量。
 
-## 联系我
+## 联系方式
 
-- GitHub：[待补充](https://github.com/)
-- 邮箱：待补充
+- GitHub：[LoKiGGo](https://github.com/LoKiGGo)
+- BiliBili：[E-Non-Existent](https://space.bilibili.com/202656612)
 
-<!-- 交作业前把上面两行换成自己的链接和邮箱即可 -->
