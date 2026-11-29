@@ -1,0 +1,74 @@
+{{- /*
+  页面背景轮换脚本
+  ---------------------------------------------------------------------------
+  1. 把 assets/images/bg/ 下的每张图裁成 1600x900 的 webp（体积小、加载快）
+  2. 生成一个图片地址数组
+  3. 页面上的小脚本每隔 9 秒换一张，页面切到后台时暂停
+
+  注意：这里不用 jsonify，因为它放在 <script> 里会被转义成字符串字面量
+  （JSON.parse 之后拿到的是字符串而不是数组）。直接拼一个 JS 数组最稳。
+  ---------------------------------------------------------------------------
+*/ -}}
+
+{{- $urls := slice -}}
+{{- range resources.Match "images/bg/*" -}}
+  {{- if eq .MediaType.MainType "image" -}}
+    {{- $processed := .Fill "1600x900 Center webp q72" -}}
+    {{- $urls = $urls | append $processed.RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if gt (len $urls) 1 }}
+<script>
+  window.__BG_IMAGES__ = [{{ range $i, $u := $urls }}{{ if $i }}, {{ end }}"{{ $u }}"{{ end }}];
+</script>
+<script>
+  (function () {
+    var list = window.__BG_IMAGES__ || [];
+    if (!list.length) return;
+
+    var INTERVAL = 9000;
+    var index = 0;
+    var timer = null;
+
+    function show(url) {
+      document.body.style.setProperty("--bg-image", 'url("' + url + '")');
+    }
+
+    show(list[0]);
+
+    // 预热：先把后面的图下载到浏览器缓存，切换时不会白一下
+    list.forEach(function (url) {
+      var img = new Image();
+      img.src = url;
+    });
+
+    if (list.length < 2) return;
+
+    function start() {
+      if (timer) return;
+      timer = setInterval(function () {
+        index = (index + 1) % list.length;
+        show(list[index]);
+      }, INTERVAL);
+    }
+
+    function stop() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    start();
+    // 切到其它标签页时暂停，回来再继续
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        stop();
+      } else {
+        start();
+      }
+    });
+  })();
+</script>
+{{- end -}}

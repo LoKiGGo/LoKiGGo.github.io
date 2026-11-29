@@ -1,0 +1,71 @@
+/* ==========================================================================
+   LokiXBlog 自定义样式
+   放在 assets/css/extended/ 下，PaperMod 会自动把它拼在主题样式之后加载，
+   所以这里的规则能覆盖主题的默认样式。
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. 页面背景（图片轮换）
+   --bg-image 由 extend_footer.html 里的脚本定时替换，这里只负责把它和
+   一层半透明遮罩叠起来，保证正文始终看得清。
+   -------------------------------------------------------------------------- */
+:root {
+  --bg-tint: rgba(255, 255, 255, 0.84);
+  --bg-image: none;
+}
+
+:root[data-theme="dark"] {
+  --bg-tint: rgba(18, 19, 22, 0.82);
+}
+
+/* body 上要同时覆盖三种情况：
+   body            普通页面
+   body.list       列表页（标签/分类/归档/搜索），主题给它设了 --code-bg 背景
+   [data-theme]…   深色模式下主题还有一条 [data-theme="dark"] .list 规则
+   优先级要压过它们，背景图才不会被盖住。 */
+body,
+body.list,
+[data-theme="dark"] body.list {
+  background-color: transparent;
+  background-image: linear-gradient(var(--bg-tint), var(--bg-tint)), var(--bg-image);
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+  background-attachment: fixed, fixed;
+}
+
+/* --------------------------------------------------------------------------
+   2. 关于页头像
+   图片走 Hugo 的图片处理（Pipes），由 avatar 短代码输出，原始 700KB+ 的
+   PNG 会被压成几十 KB 的 webp。
+   -------------------------------------------------------------------------- */
+.about-avatar {
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.about-avatar img {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.about-avatar figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--secondary);
+}
+
+/* --------------------------------------------------------------------------
+   3. 正文表格
+   全站有了背景图之后，表格是透明的，字会压在图上。只给单元格铺底色
+   （不给 table 本身铺，否则 100% 宽度会把右侧空白也涂白）。
+   -------------------------------------------------------------------------- */
+.md-content table th,
+.md-content table td {
+  background: var(--entry);
+}

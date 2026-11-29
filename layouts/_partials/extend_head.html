@@ -1,0 +1,27 @@
+{{- /*
+  数学公式：只在 front matter 写了 math: true 的页面里加载 MathJax。
+  ---------------------------------------------------------------------------
+  - tex-svg.js 是本地文件（static/vendor/mathjax/），不依赖 CDN，断网也能看
+  - 用 SVG 输出的好处是不用额外字体文件，一个 js 就够
+  - skipHtmlTags 里必须带上 pre/code，否则代码块里的 $ 也会被当成公式
+*/ -}}
+
+{{- if (.Param "math") -}}
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      tags: 'none'
+    },
+    svg: {
+      fontCache: 'global'
+    },
+    options: {
+      skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    }
+  };
+</script>
+<script defer src="{{ "vendor/mathjax/tex-svg.js" | relURL }}"></script>
+{{- end -}}

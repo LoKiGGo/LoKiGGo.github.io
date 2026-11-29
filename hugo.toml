@@ -1,0 +1,109 @@
+# ===========================================================================
+#  LokiXBlog · Hugo 站点配置
+#  说明：这是"首页 + 3 篇文章"这一步要用的完整配置。
+#        带 TODO 的两行需要你换成自己的信息，其余可先用默认值。
+# ===========================================================================
+
+# 线上地址（GitHub Pages）。本地 `hugo server` 会自动用 localhost 覆盖它，不用改来改去。
+baseURL = 'https://lokiggo.github.io/'
+
+# 中文站点必备：影响语言、日期格式、拼音链接等
+# 注意：Hugo v0.158 之后 languageCode 已废弃，统一用 locale，否则构建会打 WARN
+locale = 'zh-cn'
+defaultContentLanguage = 'zh'
+hasCJKLanguage = true
+
+# TODO ②：浏览器标签页和页面顶部显示的站点名
+title = 'LokiX 的博客'
+
+theme = 'PaperMod'
+
+enableRobotsTXT = true
+enableEmoji = true
+
+# 首页文章列表只从 content/posts/ 里取。
+# PaperMod 的 list.html 用 site.Params.mainSections 过滤，不写这一行首页可能一篇都列不出来。
+mainSections = ["posts"]
+
+# 每页显示几篇（归档、标签页也会用到）
+[pagination]
+  pagerSize = 5
+
+# 搜索功能的前提：home 必须输出 JSON（index.json）
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+# --------------------------- 菜单（六大项，已按 weight 排好） ---------------------------
+[menu]
+  [[menu.main]]
+    name = "首页"
+    url = "/"
+    weight = 10
+
+  [[menu.main]]
+    name = "关于"
+    url = "/about/"
+    weight = 20
+
+  [[menu.main]]
+    name = "标签"
+    url = "/tags/"
+    weight = 30
+
+  [[menu.main]]
+    name = "分类"
+    url = "/categories/"
+    weight = 40
+
+  [[menu.main]]
+    name = "归档"
+    url = "/archives/"
+    weight = 50
+
+  [[menu.main]]
+    name = "搜索"
+    url = "/search/"
+    weight = 60
+
+# --------------------------- 主题参数 ---------------------------
+[params]
+  env = "production"
+  description = "LokiX 的 Linux 学习笔记：文件管理、Shell 文本处理与 Hugo 建站"
+  author = "LokiX"
+  defaultTheme = "auto"          # 跟随系统深浅色
+  DateFormat = "2006-01-02"
+  ShowReadingTime = true
+  ShowWordCount = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowPostNavLinks = true
+  ShowRssButtonInSectionTermList = true
+  ShowToc = true                 # 文章右侧目录
+  TocOpen = false
+
+  # ★ 首页个人简介：评分点「首页有个人简介（来自 [params.homeInfoParams]）」就在这里
+  #    Title 和 Content 支持 Markdown，Content 里可以写列表、加粗、链接。
+  [params.homeInfoParams]
+    Title = "你好，我是 LokiX 👋"
+    Content = """
+这里是 LokiX 的个人博客，用来记录 **Linux 基础及应用** 这门课的学习过程：
+文件与目录管理、Shell 文本处理，以及在 WSL 里用 Hugo 把本站搭起来的过程。
+
+- 📚 主要方向：Linux 命令行、Shell 脚本、awk/sed 文本处理
+- 🛠 本站技术栈：Hugo + PaperMod 主题 + GitHub Pages
+- 🔍 找文章可以点顶部「标签」「分类」「归档」，或者直接用「搜索」
+"""
+
+  # 首页简介下方的社交图标（可选，想加就把下面三行前面的 # 去掉并填上自己的链接）
+  # [[params.socialIcons]]
+  #   name = "github"
+  #   url = "https://github.com/你的用户名"
+
+# --------------------------- Markdown 渲染 ---------------------------
+# passthrough：让 $...$、$$...$$ 原样输出给前端的 MathJax 处理，
+# 不被 Markdown 当成斜体/下划线解析掉。用单引号是字面字符串，反斜杠不用转义。
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['$$', '$$'], ['\[', '\]']]
+    inline = [['$', '$'], ['\(', '\)']]

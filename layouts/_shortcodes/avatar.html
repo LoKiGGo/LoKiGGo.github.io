@@ -1,0 +1,20 @@
+{{- /*
+  关于页头像短代码
+  用法：{{< avatar src="images/avatar/1.png" alt="头像" caption="可选说明" >}}
+  - 图片必须放在 assets/ 下（不是 static/），否则 Hugo 没法做压缩
+  - 这里把原图缩到 560px 宽并存成 webp，700KB 的 PNG 会变成几十 KB
+*/ -}}
+
+{{- $src := .Get "src" | default "images/avatar/1.png" -}}
+{{- $alt := .Get "alt" | default "个人照片" -}}
+{{- $caption := .Get "caption" -}}
+
+{{- with resources.Get $src -}}
+  {{- $img := .Resize "560x webp q88" -}}
+  <figure class="about-avatar">
+    <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $alt }}" loading="lazy">
+    {{- with $caption }}<figcaption>{{ . }}</figcaption>{{ end -}}
+  </figure>
+{{- else -}}
+  <p class="about-avatar">图片没找到：{{ $src }}（确认文件放在 assets/ 目录下）</p>
+{{- end -}}
