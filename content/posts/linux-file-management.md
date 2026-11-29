@@ -118,7 +118,7 @@ echo "Error: another log" >> dir3/error.log
 ls -l > dirlist.txt
 
 # 管道：前一个命令的输出直接当后一个的输入
-awk '{print $9}' /home/lokix/lab/access.log | sort | uniq -c | sort -rn
+awk '{print $9}' ~/lab/access.log | sort | uniq -c | sort -rn
 ```
 
 `>` 会清空文件再写，`>>` 是追加，这两个写反过一次，把已经写好的日志清掉了。
